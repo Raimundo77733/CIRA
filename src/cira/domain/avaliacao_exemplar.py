@@ -17,7 +17,7 @@ class AvaliacaoExemplar():
         descricao:      str,
     ):
         self.id_avaliacao:  int = id_avaliacao
-        self.exemplar_id    int = exemplar_id
+        self.exemplar_id:   int = exemplar_id
         self.nota:          float = nota
         self.descricao:     str = descricao
 
@@ -58,7 +58,7 @@ class AvaliacaoExemplar():
         if valor < 0 or valor > 10:
             raise valueError("A nota de uma avaliação de um exemplar deve estar entre 0 e 10.")
 
-        self._nota = nota
+        self._nota = valor
     
     @property
     def descricao(self):

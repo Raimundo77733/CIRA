@@ -1,4 +1,4 @@
-from exemplar import Exemplar
+from .exemplar import Exemplar
 
 """"
 Essa classe é uma Lista de desejo, na qual o usuário consegue selecionar um exemplar no sistema para ser notificado caso a quantidade de livros cadastradas no sistema seja >= 0 e que esteja disponível para troca.
@@ -90,7 +90,7 @@ Livros Desejados
     def __index__(self, index):
         numero_de_livros = len(self)
 
-        if index < numero_de_livros and index >= 0
+        if index < numero_de_livros and index >= 0:
             return self.numero_de_livros[index]
         else:
             return None
