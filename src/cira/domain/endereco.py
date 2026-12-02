@@ -21,12 +21,14 @@ def consultar_cep(cep):
 
     if data.get("erro"):
         return None
+
     return data
 
 
 class Endereco:
     def __init__(self,cep,numero,complemento):
         self.data= consultar_cep(cep)
+        if not self.data: raise ValueError("A busca não retornou resultados de cep para esse número")
         self.bairro = self.data['bairro']
         self.cidade = self.data['localidade']
         self.uf = self.data['uf']
