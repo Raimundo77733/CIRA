@@ -1,2 +1,7 @@
-def main() -> None:
-    print("Hello from cira!")
+from .domain import AvaliacaoExemplar, Exemplar, ListaDesejo
+
+__all__ = [
+    "AvaliacaoExemplar", 
+    "Exemplar", 
+    "ListaDesejo"
+]
