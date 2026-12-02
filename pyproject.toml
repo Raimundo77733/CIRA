@@ -1,7 +1,7 @@
 [project]
 name = "cira"
 version = "0.1.0"
-description = "Add your description here"
+description = "Central de Intercâmbio e Reutilização de Acervos"
 readme = "README.md"
 authors = [
     { name = "wesley", email = "wesley.develop@proton.me" }
