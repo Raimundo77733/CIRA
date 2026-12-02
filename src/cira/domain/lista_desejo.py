@@ -28,7 +28,7 @@ class ListaDesejo():
         if not isinstance(valor, int):
             raise TypeError("O id da lista de desejo deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("O id da lista de desejo não pode ser negativo.")
+            raise ValueError("O id da lista de desejo não pode ser negativo.")
 
         self._id_lista = valor
 
@@ -41,7 +41,7 @@ class ListaDesejo():
         if not isinstance(valor, int):
             raise TypeError("O id do usuario dono da lista de desejo deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("O id do usuario dono da lista de desejo não pode ser negativo.")
+            raise ValueError("O id do usuario dono da lista de desejo não pode ser negativo.")
 
         self._usuario_id = valor
 
