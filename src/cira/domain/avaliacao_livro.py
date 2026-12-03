@@ -5,6 +5,7 @@ class AvaliacaoLivro:
 
     Atributos:
         id (int): Identificador único da avaliação.
+        livro_id (int): Identificador do livro avaliado.
         nota_desgaste (float): Nota de conservação/desgaste do livro (0 a 10).
         descricao (str): Comentário descritivo sobre o estado físico do livro.
     """
@@ -12,10 +13,12 @@ class AvaliacaoLivro:
     def __init__(
         self,
         id: int,
+        livro_id: int,
         nota_desgaste: int | float,
         descricao: str,
     ):
         self.id = id
+        self.livro_id = livro_id
         self.nota_desgaste = nota_desgaste
         self.descricao = descricao
 
@@ -31,6 +34,19 @@ class AvaliacaoLivro:
         if valor < 0:
             raise ValueError("O id da avaliação do livro não pode ser negativo.")
         self._id = valor
+
+    @property
+    def livro_id(self) -> int:
+        return self._livro_id
+
+    @livro_id.setter
+    def livro_id(self,valor: int) -> None:
+        if isinstance(valor,bool) or not isinstance(valor,int):
+            raise TypeError("O id do livro avaliado deve ser do tipo inteiro.")
+        if valor < 0:
+            raise ValueError("O id do livro avaliado não pode ser negativo.")
+        self._livro_id = valor
+
 
     @property
     def nota_desgaste(self):
