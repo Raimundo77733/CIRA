@@ -7,6 +7,8 @@ class AvaliacaoExemplar:
     OBS2: Ao cadastrar uma avaliação o exemplar deve ser notificado de alguma forma para ter ela adiciona a sua lista interna
 
     OBS3: Verificar a possibilidade de existir apenas uma classe de Avaliação no sistema, mas ela teria um campo para identificação do seu tipo. Também poderia existir uma classe pai chamada Avaliação das quais as outras herdassem os pontos em comum.
+
+    OBS4: Talvez seja bom mudar ela para um dataclass.
     """
 
     def __init__(
@@ -59,7 +61,7 @@ class AvaliacaoExemplar:
     
     @nota.setter
     def nota(self, valor):
-        if not isinstance(valor, (int, float)):
+        if not isinstance(valor, (int, float)) or isinstance(valor, bool):
             raise TypeError("A nota de uma avaliação de um exemplar deve ser do tipo inteiro ou float.")
         if valor < 0 or valor > 10:
             raise ValueError("A nota de uma avaliação de um exemplar deve estar entre 0 e 10.")
@@ -75,17 +77,19 @@ class AvaliacaoExemplar:
         if not isinstance(valor, str):
             raise TypeError("A descrição da avaliação de um exemplar deve ser do tipo string.")
         
-        tamanho = len(valor)
-        if tamanho < 3 or tamanho > 200:
+        valor = valor.strip()
+        tamanho_str = len(valor)
+
+        if tamanho_str < 3 or tamanho_str > 200:
             raise ValueError("A descrição da avaliação de um exemplar deve ter entre 3 e 200 letras")
 
         self._descricao = valor
 
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"AvaliacaoExemplar(id_avaliacao = {self.id_avaliacao}, nota = {self.nota}, descricao = {self.descricao}, exemplar_id = {self.exemplar_id})"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"""Avaliação do Exemplar
 id da avaliação = {self.id_avaliacao}
 nota            = {self.nota}
