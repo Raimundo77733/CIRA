@@ -1,4 +1,4 @@
-from avaliacao_exemplar import AvaliacaoExemplar
+from .avaliacao_exemplar import AvaliacaoExemplar
 
 """"
 Essa classe representa um modelo de um livro no sistema, que é usado como base para os usuários adicionarem os seus livros para trocas.
@@ -45,7 +45,7 @@ class Exemplar():
         if not isinstance(valor, int):
             raise TypeError("O id deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("O id não pode ser negativo.")
+            raise ValueError("O id não pode ser negativo.")
 
         self._id = valor
 
@@ -60,7 +60,7 @@ class Exemplar():
         
         tamanho = len(valor)
         if tamanho < 3 or tamanho > 100:
-            raise valueError("O título deve ter entre 3 e 100 letras")
+            raise ValueError("O título deve ter entre 3 e 100 letras")
 
         self._titulo = valor
 
@@ -75,7 +75,7 @@ class Exemplar():
         
         tamanho = len(valor)
         if tamanho < 3 or tamanho > 100:
-            raise valueError("O subtítulo deve ter entre 3 e 100 letras")
+            raise ValueError("O subtítulo deve ter entre 3 e 100 letras")
 
         self._subtitulo = valor
 
@@ -90,7 +90,7 @@ class Exemplar():
         
         tamanho = len(valor)
         if tamanho < 20 or tamanho > 300:
-            raise valueError("A sinopse deve ter entre 20 e 300 letras")
+            raise ValueError("A sinopse deve ter entre 20 e 300 letras")
 
         self._sinopse = valor
 
@@ -105,7 +105,7 @@ class Exemplar():
         
         tamanho = len(valor)
         if tamanho < 3 or tamanho > 50:
-            raise valueError("O nome do autor deve ter entre 3 e 50 letras")
+            raise ValueError("O nome do autor deve ter entre 3 e 50 letras")
 
         self._autor = valor
 
@@ -118,7 +118,7 @@ class Exemplar():
         if not isinstance(valor, int):
             raise TypeError("A edição deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("A edição não pode ser negativa.")
+            raise ValueError("A edição não pode ser negativa.")
 
         self._edicao = valor
 
@@ -131,7 +131,7 @@ class Exemplar():
         if not isinstance(valor, int):
             raise TypeError("O ano de publicação deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("O ano de publicação não pode ser negativo.")
+            raise ValueError("O ano de publicação não pode ser negativo.")
 
         self._ano_publicacao = valor
 
@@ -146,7 +146,7 @@ class Exemplar():
         
         tamanho = len(valor)
         if tamanho < 3 or tamanho > 100:
-            raise valueError("O local de publicação deve ter entre 3 e 100 letras")
+            raise ValueError("O local de publicação deve ter entre 3 e 100 letras")
 
         self._local_publicacao = valor
 
@@ -161,7 +161,7 @@ class Exemplar():
         
         tamanho = len(valor)
         if tamanho < 3 or tamanho > 100:
-            raise valueError("O idioma deve ter entre 3 e 100 letras")
+            raise ValueError("O idioma deve ter entre 3 e 100 letras")
 
         self._idioma = valor
 
@@ -174,7 +174,7 @@ class Exemplar():
         if not isinstance(valor, int):
             raise TypeError("A nota de avaliação deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("A nota de avaliação não pode ser negativa.")
+            raise ValueError("A nota de avaliação não pode ser negativa.")
 
         self._nota_avaliacao = valor
 
@@ -189,7 +189,7 @@ class Exemplar():
             return nota
         
         numero_de_avaliacoes = len(self)
-        for avaliacao in self.avaliacoes
+        for avaliacao in self.avaliacoes:
             nota += self.avaliacoes.nota
 
         nota = nota / numero_de_avaliacoes
@@ -249,7 +249,7 @@ Avaliações
     def __index__(self, index):
         numero_de_avaliacoes = len(self)
 
-        if index < numero_de_avaliacoes and index >= 0
+        if index < numero_de_avaliacoes and index >= 0:
             return self.avaliacoes[index]
         else:
             return None

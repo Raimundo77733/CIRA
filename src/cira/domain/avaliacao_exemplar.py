@@ -17,7 +17,7 @@ class AvaliacaoExemplar():
         descricao:      str,
     ):
         self.id_avaliacao:  int = id_avaliacao
-        self.exemplar_id    int = exemplar_id
+        self.exemplar_id:   int = exemplar_id
         self.nota:          float = nota
         self.descricao:     str = descricao
 
@@ -30,7 +30,7 @@ class AvaliacaoExemplar():
         if not isinstance(valor, int):
             raise TypeError("O id da avaliação do exemplar deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("O id da avaliação do exemplar não pode ser negativo.")
+            raise ValueError("O id da avaliação do exemplar não pode ser negativo.")
 
         self._id_avaliacao = valor
 
@@ -43,7 +43,7 @@ class AvaliacaoExemplar():
         if not isinstance(valor, int):
             raise TypeError("O id do exemplar avaliado deve ser do tipo inteiro.")
         if valor < 0:
-            raise valueError("O id do exemplar avaliado não pode ser negativo.")
+            raise ValueError("O id do exemplar avaliado não pode ser negativo.")
 
         self._exemplar_id = valor
 
@@ -56,9 +56,9 @@ class AvaliacaoExemplar():
         if not isinstance(valor, (int, float)):
             raise TypeError("A nota de uma avaliação de um exemplar deve ser do tipo inteiro ou float.")
         if valor < 0 or valor > 10:
-            raise valueError("A nota de uma avaliação de um exemplar deve estar entre 0 e 10.")
+            raise ValueError("A nota de uma avaliação de um exemplar deve estar entre 0 e 10.")
 
-        self._nota = nota
+        self._nota = valor
     
     @property
     def descricao(self):
@@ -71,7 +71,7 @@ class AvaliacaoExemplar():
         
         tamanho = len(valor)
         if tamanho < 3 or tamanho > 200:
-            raise valueError("A descrição da avaliação de um exemplar deve ter entre 3 e 200 letras")
+            raise ValueError("A descrição da avaliação de um exemplar deve ter entre 3 e 200 letras")
 
         self._descricao = valor
 
