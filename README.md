@@ -5,7 +5,6 @@ Central de Intercâmbio e Reutilização de Acervos
 
 | Apelido | Nome | E-mail | Matrícula |
 | ------- | ---- | ------ | --------- |
-| OliveiraViktor | Luan Viktor Oliveira Silva | oliveira.silva@aluno.ufca.edu.br | 2026002729 |
 | TocaiaLd | Wesley Silva Alves | wesley.alves@aluno.ufca.edu.br | 2026002578 |
 | Raimundo77733 | Raimundo Gilmar Pereira Damaceno Junior | raimundo.pereira@aluno.ufca.edu.br | 2026005954 |
 | eliseucz | Eliseu Oliveira Ferreira | eliseu.ferreira@aluno.ufca.edu.br | 2026005990 |
