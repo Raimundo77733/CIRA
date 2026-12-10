@@ -1,8 +1,6 @@
 from .avaliacao_exemplar import AvaliacaoExemplar
 
-""""
-Essa classe representa um modelo de um livro no sistema, que é usado como base para os usuários adicionarem os seus livros para trocas.
-
+"""
 OBS1: Verificar a possibilidade de criar um atributo de número de avaliações, pois pode ser útil para ser usado no calculo da nota do livro e nas funções __len__ e __index__
 
 OBS2: Verificar a possibilidade de adicionar mais métodos especiais
@@ -10,10 +8,25 @@ OBS2: Verificar a possibilidade de adicionar mais métodos especiais
 OBS3: Deve ser verificado um método para criar os ids únicos durante o cadastro
 """
 
-class Exemplar():
+class Exemplar:
+    """"Representa um modelo de um livro no sistema.
+    
+    Attributes:
+        id (int): identicador do exemplar no banco de dados.
+        titulo (str): titulo do exemplar.
+        subtitulo (str): subtitulo do exemplar.
+        sinopse (str): resumo do exemplar.
+        autor (str): nome(s) do(s) escritor(es) do exemplar.
+        edicao (int): número da edição do exemplar.
+        ano_publicacao (int): ano de lançamento do exemplar.
+        local_publicacao (str): local onde esse exemplar foi lançado.
+        idioma (str): lingua do exemplar em questão.
+        avaliacoes (list[AvaliacaoExemplar]): lista com todas as avaliações desse exemplar.
+    """
+    
     def __init__(
         self,
-        id:                 int,
+        id:                 int | None,
         titulo:             str,
         subtitulo:          str,
         sinopse:            str,
@@ -22,9 +35,9 @@ class Exemplar():
         ano_publicacao:     int,
         local_publicacao:   str,
         idioma:             str,
-        avaliacoes:         list[AvaliacaoExemplar] | None, # lista com todas as avaliações do exemplar
+        avaliacoes:         list[AvaliacaoExemplar], # lista com todas as avaliações do exemplar
     ):
-        self.id:                int = id
+        self.id:                int | None = id
         self.titulo:            str = titulo
         self.subtitulo:         str = subtitulo
         self.sinopse:           str = sinopse
@@ -34,23 +47,26 @@ class Exemplar():
         self.local_publicacao:  str = local_publicacao
         self.idioma:            str = idioma
         self.avaliacoes:        list[AvaliacaoExemplar] = avaliacoes
-        self.nota_avaliacao:    float = calcular_nota_avaliacao()
+        self.nota_avaliacao:    float = self._calcular_nota_avaliacao()
 
     @property
-    def id(self):
+    def id(self) -> int | None:
         return self._id
     
     @id.setter
     def id(self, valor):
-        if not isinstance(valor, int):
-            raise TypeError("O id deve ser do tipo inteiro.")
-        if valor < 0:
+        if not isinstance(valor, int) or isinstance(valor, bool):
+            if valor == None:
+                pass
+            else:
+                raise TypeError("O id deve ser do tipo inteiro ou none (este apenas durante a inicialização de um novo objeto).")
+        elif valor < 0:
             raise ValueError("O id não pode ser negativo.")
 
         self._id = valor
 
     @property
-    def titulo(self):
+    def titulo(self) -> str:
         return self._titulo
     
     @titulo.setter
@@ -58,14 +74,16 @@ class Exemplar():
         if not isinstance(valor, str):
             raise TypeError("O título deve ser do tipo string.")
         
+        valor = valor.strip()
         tamanho = len(valor)
+
         if tamanho < 3 or tamanho > 100:
             raise ValueError("O título deve ter entre 3 e 100 letras")
 
         self._titulo = valor
 
     @property
-    def subtitulo(self):
+    def subtitulo(self) -> str:
         return self._subtitulo
     
     @subtitulo.setter
@@ -73,14 +91,16 @@ class Exemplar():
         if not isinstance(valor, str):
             raise TypeError("O subtítulo deve ser do tipo string.")
         
+        valor = valor.strip()
         tamanho = len(valor)
+
         if tamanho < 3 or tamanho > 100:
             raise ValueError("O subtítulo deve ter entre 3 e 100 letras")
 
         self._subtitulo = valor
 
     @property
-    def sinopse(self):
+    def sinopse(self) -> str:
         return self._sinopse
     
     @sinopse.setter
@@ -88,14 +108,16 @@ class Exemplar():
         if not isinstance(valor, str):
             raise TypeError("A sinopse deve ser do tipo string.")
         
+        valor = valor.strip()
         tamanho = len(valor)
+
         if tamanho < 20 or tamanho > 300:
             raise ValueError("A sinopse deve ter entre 20 e 300 letras")
 
         self._sinopse = valor
 
     @property
-    def autor(self):
+    def autor(self) -> str:
         return self._autor
     
     @autor.setter
@@ -103,19 +125,21 @@ class Exemplar():
         if not isinstance(valor, str):
             raise TypeError("O nome do autor deve ser do tipo string.")
         
+        valor = valor.strip()
         tamanho = len(valor)
+
         if tamanho < 3 or tamanho > 50:
             raise ValueError("O nome do autor deve ter entre 3 e 50 letras")
 
         self._autor = valor
 
     @property
-    def edicao(self):
+    def edicao(self) -> int:
         return self._edicao
     
     @edicao.setter
     def edicao(self, valor):
-        if not isinstance(valor, int):
+        if not isinstance(valor, int) or isinstance(valor, bool):
             raise TypeError("A edição deve ser do tipo inteiro.")
         if valor < 0:
             raise ValueError("A edição não pode ser negativa.")
@@ -123,12 +147,12 @@ class Exemplar():
         self._edicao = valor
 
     @property
-    def ano_publicacao(self):
+    def ano_publicacao(self) -> int:
         return self._ano_publicacao
     
     @ano_publicacao.setter
     def ano_publicacao(self, valor):
-        if not isinstance(valor, int):
+        if not isinstance(valor, int) or isinstance(valor, bool):
             raise TypeError("O ano de publicação deve ser do tipo inteiro.")
         if valor < 0:
             raise ValueError("O ano de publicação não pode ser negativo.")
@@ -136,7 +160,7 @@ class Exemplar():
         self._ano_publicacao = valor
 
     @property
-    def local_publicacao(self):
+    def local_publicacao(self) -> str:
         return self._local_publicacao
     
     @local_publicacao.setter
@@ -144,14 +168,16 @@ class Exemplar():
         if not isinstance(valor, str):
             raise TypeError("O local de publicação deve ser do tipo string.")
         
+        valor = valor.strip()
         tamanho = len(valor)
+
         if tamanho < 3 or tamanho > 100:
             raise ValueError("O local de publicação deve ter entre 3 e 100 letras")
 
         self._local_publicacao = valor
 
     @property
-    def idioma(self):
+    def idioma(self) -> str:
         return self._idioma
     
     @idioma.setter
@@ -159,53 +185,47 @@ class Exemplar():
         if not isinstance(valor, str):
             raise TypeError("O idioma deve ser do tipo string.")
         
+        valor = valor.strip()
         tamanho = len(valor)
+
         if tamanho < 3 or tamanho > 100:
             raise ValueError("O idioma deve ter entre 3 e 100 letras")
 
         self._idioma = valor
 
     @property
-    def nota_avaliacao(self):
+    def nota_avaliacao(self) -> float:
         return self._nota_avaliacao
     
     @nota_avaliacao.setter
     def nota_avaliacao(self, valor):
-        if not isinstance(valor, int):
-            raise TypeError("A nota de avaliação deve ser do tipo inteiro.")
+        if not isinstance(valor, (int, float)) or isinstance(valor, bool):
+            raise TypeError("A nota de avaliação deve ser do tipo inteiro ou float.")
         if valor < 0:
             raise ValueError("A nota de avaliação não pode ser negativa.")
 
-        self._nota_avaliacao = valor
+        self._nota_avaliacao = float(valor)
 
     """
-    função que calcula a nota de avaliação de um exemplar iterando as suas avaliações e fazendo a média aritimética.
-    Retorna zero se a lista de avaliações estiver vazia
+    média das notas
     """
-    def calcular_nota_avaliacao(self) -> int:
-        nota = 0
+    def _calcular_nota_avaliacao(self) -> float:
+        nota = 0.0
         
-        if self.avaliacoes is None:
+        if self._avaliacoes == []:
             return nota
         
         numero_de_avaliacoes = len(self)
-        for avaliacao in self.avaliacoes:
-            nota += self.avaliacoes.nota
-
-        nota = nota / numero_de_avaliacoes
+        nota = sum(avaliacao.nota for avaliacao in self._avaliacoes) / numero_de_avaliacoes
 
         return nota
 
     @property
-    def avaliacoes(self):
-        return self._avaliacoes.copy()
+    def avaliacoes(self) -> tuple[AvaliacaoExemplar, ...]:
+        return tuple(self._avaliacoes)
 
     @avaliacoes.setter
     def avaliacoes(self, valor):
-        if valor is None:
-            self.avaliacoes = []
-            return
-        
         if not isinstance(valor, list):
             raise TypeError("As avaliações devem estar dentro de uma lista.")
         
@@ -215,16 +235,11 @@ class Exemplar():
 
         self._avaliacoes = valor.copy()
 
-    def adicionar_avaliacoes(self, avaliacao : AvaliacaoExemplar) -> None:
-        lista_atual = self.avaliacoes
-        lista_atual.append(avaliacao)
-        self.avaliacoes = lista_atual
-
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Exemplar(id = {self.id}, titulo = {self.titulo}, subtitulo = {self.subtitulo}, sinopse = {self.sinopse}, autor = {self.autor}, edicao = {self.edicao}, ano_publicacao = {self.ano_publicacao}, local_publicacao = {self.local_publicacao}, idioma = {self.idioma}, nota_avaliacao = {self.nota_avaliacao}, avaliacoes = {self.avaliacoes})"
 
-    def __str__(self):
-        lista_formatada = []
+    def __str__(self) -> str:
+        lista_formatada = ""
         
         if self._avaliacoes:    
             lista_formatada = "\n  - ".join(str(av) for av in self._avaliacoes)
@@ -242,17 +257,6 @@ idioma              = {self.idioma}
 nota de avaliação   = {self.nota_avaliacao}
 Avaliações          
 {lista_formatada}"""
-
-    """
-    Retorna None caso o index ultrapasse o tamanho da lista de avaliações
-    """
-    def __index__(self, index):
-        numero_de_avaliacoes = len(self)
-
-        if index < numero_de_avaliacoes and index >= 0:
-            return self.avaliacoes[index]
-        else:
-            return None
 
     def __len__(self) -> int:
         return len(self.avaliacoes)
