@@ -1,7 +1,7 @@
-from cira import Exemplar, AvaliacaoExemplar, ListaDesejo
+from cira import *
 
 def main() -> None:
-    print("Programa iniciado!")
+    print("Devemos começar logo o código rapaziada!")
 
 if __name__ == "__main__":
     main()
