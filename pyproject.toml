@@ -7,6 +7,9 @@ authors = [
     { name = "wesley", email = "wesley.develop@proton.me" }
 ]
 requires-python = ">=3.15"
+dependencies = [
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 cira = "cira.main:main"
