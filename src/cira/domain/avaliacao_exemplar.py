@@ -1,14 +1,21 @@
+"""
+OBS1: Deve ser verificado um método para criar os ids únicos durante o cadastro
+
+OBS2: Ao cadastrar uma avaliação o exemplar deve ser notificado de alguma forma para ter ela adiciona a sua lista interna
+
+OBS3: Verificar a possibilidade de existir apenas uma classe de Avaliação no sistema, mas ela teria um campo para identificação do seu tipo. Também poderia existir uma classe pai chamada Avaliação das quais as outras herdassem os pontos em comum.
+
+OBS4: Talvez seja bom mudar ela para um dataclass.
+"""
+
 class AvaliacaoExemplar:
-    """"
-    Representa uma avaliação de um exemplar no sistema, possuindo o id de um exemplar para fazer a ligação.
+    """Representa uma avaliação de um exemplar no sistema.
 
-    OBS1: Deve ser verificado um método para criar os ids únicos durante o cadastro
-
-    OBS2: Ao cadastrar uma avaliação o exemplar deve ser notificado de alguma forma para ter ela adiciona a sua lista interna
-
-    OBS3: Verificar a possibilidade de existir apenas uma classe de Avaliação no sistema, mas ela teria um campo para identificação do seu tipo. Também poderia existir uma classe pai chamada Avaliação das quais as outras herdassem os pontos em comum.
-
-    OBS4: Talvez seja bom mudar ela para um dataclass.
+    Attributes:
+        id_avaliação (int | None): id da avaliação no banco de dados. 
+        exemplar_id (int): id do exemplar avaliado.
+        nota (float): nota dada pelo usuário para o exemplar.
+        descricao (str): descrição da avaliação do exemplar.
     """
 
     def __init__(
@@ -46,10 +53,7 @@ class AvaliacaoExemplar:
     @exemplar_id.setter
     def exemplar_id(self, valor):
         if not isinstance(valor, int) or isinstance(valor, bool):
-            if valor == None:
-                pass
-            else:
-                raise TypeError("O id do exemplar deve ser do tipo inteiro ou none (este apenas durante a inicialização de um novo objeto).")
+            raise TypeError("O id do exemplar deve ser do tipo inteiro.")
         elif valor < 0:
             raise ValueError("O id do exemplar avaliado não pode ser negativo.")
 
@@ -84,7 +88,6 @@ class AvaliacaoExemplar:
             raise ValueError("A descrição da avaliação de um exemplar deve ter entre 3 e 200 letras")
 
         self._descricao = valor
-
 
     def __repr__(self) -> str:
         return f"AvaliacaoExemplar(id_avaliacao = {self.id_avaliacao}, nota = {self.nota}, descricao = {self.descricao}, exemplar_id = {self.exemplar_id})"
