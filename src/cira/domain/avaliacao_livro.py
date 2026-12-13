@@ -77,7 +77,7 @@ class AvaliacaoLivro:
 
     def __eq__(self, outro):
         if not isinstance(outro, AvaliacaoLivro):
-            return NotImplemented
+            raise TypeError("A comparação só pode ser feita entre objetos da classe AvaliacaoLivro.")
         return self.id == outro.id
 
     def __repr__(self) -> str:
