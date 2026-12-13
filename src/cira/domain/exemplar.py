@@ -67,11 +67,8 @@ class Exemplar:
     
     @classmethod
     def from_dict(cls, data: dict) -> Exemplar:
-        id, atributos = next(iter(data.items()))
-        
         return cls(
-            id = id,
-            **atributos
+            **data
         )
 
     @property

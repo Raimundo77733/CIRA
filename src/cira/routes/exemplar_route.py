@@ -1,42 +1,28 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
-from cira import Exemplar
+from cira.services import ExemplarService
+from cira.repository import ExemplarRepoSQL
 
-router = APIRouter()
+exemplar_router = APIRouter()
 
-lista_exemplares = []
+service = ExemplarService(ExemplarRepoSQL())
 
-@router.post("/novo-exemplar")
+@exemplar_router.post("/novo-exemplar")
 async def novo_exemplar(data: dict):
     try:
-        exemplar = Exemplar.from_dict(data)
-
-        lista_exemplares.append(exemplar)
-
-        return {
-            "messagem": "Exemplar cadastrado!",
-            "exemplar cadastrado": exemplar.to_dict()
-        }
-        
+        return service.salvar(data)
+                
     except Exception as error:
         raise HTTPException(
             status_code = 400,
-            detail      = f"{error}"
+            detail      = f"Erro: {error}"
         )
 
-@router.get("/listar-exemplares")
+@exemplar_router.get("/listar-exemplares")
 async def listar_exemplares():
     try:
-        exemplares = {
-            exemplar.to_dict() 
-            for exemplar in lista_exemplares
-        }
-
-        return {
-            "messagem": "Lista de exemplares obtida!",
-            "exemplares": exemplares
-        }
-
+        return service.listar()
+    
     except Exception as error:
         raise HTTPException(
             status_code = 400,

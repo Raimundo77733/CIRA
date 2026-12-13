@@ -1,5 +1,5 @@
-from fastapi import FastAPI, HTTPException
-from .routes import exemplar_route
+from fastapi import FastAPI
+from cira.routes import exemplar_router
 
 app = FastAPI(
     title="API do CIRA",
@@ -7,4 +7,4 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.include_router(exemplar_route.router, prefix="/exemplar", tags=["Exemplar"])
+app.include_router(exemplar_router, prefix="/exemplar", tags=["Exemplar"])
