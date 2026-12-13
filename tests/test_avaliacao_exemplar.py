@@ -2,15 +2,6 @@ import pytest
 
 from cira import AvaliacaoExemplar
 
-@pytest.fixture
-def av_exemplar() -> AvaliacaoExemplar:
-    return AvaliacaoExemplar(
-        id_avaliacao    = 1,
-        exemplar_id     = 1,
-        nota            = 8, 
-        descricao       = "Teste de descrição"
-    )
-
 """
 teste de instanciar uma objeto da classe avaliação de exemplar
 """
@@ -34,10 +25,8 @@ teste dos setters do atributo id_avaliacao (int)
 )
 def test_setters_validos_id_avaliacao(av_exemplar: AvaliacaoExemplar, value: int | None):
     av_exemplar.id_avaliacao = value
-    av_exemplar.exemplar_id  = value
     
     assert av_exemplar.id_avaliacao == value
-    assert av_exemplar.exemplar_id  == value
 
 @pytest.mark.parametrize(
     "value",
@@ -46,13 +35,13 @@ def test_setters_validos_id_avaliacao(av_exemplar: AvaliacaoExemplar, value: int
         -12,
         -1,
         True,
-        False
+        False,
+        "teste de texto"
     ]
 )
-def test_setters_invalidos_id_avaliacao(av_exemplar: AvaliacaoExemplar, value: int | float | bool):
+def test_setters_invalidos_id_avaliacao(av_exemplar: AvaliacaoExemplar, value: float | bool):
     with pytest.raises((TypeError, ValueError)):
         av_exemplar.id_avaliacao = value
-        av_exemplar.exemplar_id  = value
 
 
 """
@@ -61,7 +50,6 @@ teste dos setters do atributo id_exemplar (int)
 @pytest.mark.parametrize(
     "value",
     [
-        None,
         10023,
         1,
         0
@@ -79,10 +67,12 @@ def test_setters_validos_exemplar_id(av_exemplar: AvaliacaoExemplar, value: int 
         -12,
         -1,
         True,
-        False
+        False, 
+        None,
+        "Teste de texto"
     ]
 )
-def test_setters_invalidos_exemplar_id(av_exemplar: AvaliacaoExemplar, value: int | float | bool):
+def test_setters_invalidos_exemplar_id(av_exemplar: AvaliacaoExemplar, value: float | bool):
     with pytest.raises((TypeError, ValueError)):
         av_exemplar.exemplar_id  = value
 
@@ -98,7 +88,7 @@ Testes dos setters do atributo nota (float | int)
         10,
     ]
 )
-def test_setters_validos_nota(av_exemplar: AvaliacaoExemplar, value: int | float):
+def test_setters_validos_nota(av_exemplar: AvaliacaoExemplar, value: float):
     av_exemplar.nota = value
 
     assert av_exemplar.nota == value
@@ -111,10 +101,11 @@ def test_setters_validos_nota(av_exemplar: AvaliacaoExemplar, value: int | float
         True,
         False,
         11,
-        11.2
+        11.2,
+        "teste de texto"
     ]
 )
-def test_setters_invalidos_nota(av_exemplar: AvaliacaoExemplar, value: int | float | bool):
+def test_setters_invalidos_nota(av_exemplar: AvaliacaoExemplar, value: float | bool):
     with pytest.raises((TypeError, ValueError)):
         av_exemplar.nota = value
 
@@ -146,6 +137,6 @@ def test_setters_validos_descricao(av_exemplar: AvaliacaoExemplar, value: str):
         "Esse é um exemplo de descrição que deve ter mais de 200 caracteres para que o setter da classe AvaliacaoExemplar dê erro do tipo ValueError. Como ainda não deu 200 caracteres estou colando mais texto aleatório para completar."
     ]
 )
-def test_setters_invalidos_descricao(av_exemplar: AvaliacaoExemplar, value: int | float | bool | str):
+def test_setters_invalidos_descricao(av_exemplar: AvaliacaoExemplar, value: float | bool | str):
     with pytest.raises((TypeError, ValueError)):
         av_exemplar.descricao = value
