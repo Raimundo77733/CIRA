@@ -49,6 +49,31 @@ class Exemplar:
         self.avaliacoes:        list[AvaliacaoExemplar] = avaliacoes
         self.nota_avaliacao:    float = self._calcular_nota_avaliacao()
 
+    def to_dict(self) -> dict:
+        return {
+            self.id : {
+                "titulo"            : self.titulo,
+                "subtitulo"         : self.subtitulo,
+                "sinopse"           : self.sinopse,
+                "autor"             : self.autor,
+                "edicao"            : self.edicao,
+                "ano_publicacao"    : self.ano_publicacao,
+                "local_publicacao"  : self.local_publicacao,
+                "idioma"            : self.idioma,
+                "avaliacoes"        : self.avaliacoes,
+                "nota_avaliacao"    : self.nota_avaliacao
+            },
+        }
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> Exemplar:
+        id, atributos = next(iter(data.items()))
+        
+        return cls(
+            id = id,
+            **atributos
+        )
+
     @property
     def id(self) -> int | None:
         return self._id
@@ -56,7 +81,9 @@ class Exemplar:
     @id.setter
     def id(self, valor):
         if not isinstance(valor, int) or isinstance(valor, bool):
-            if valor == None:
+            if isinstance(valor, str):
+                valor = int(valor)
+            elif valor == None:
                 pass
             else:
                 raise TypeError("O id deve ser do tipo inteiro ou none (este apenas durante a inicialização de um novo objeto).")
