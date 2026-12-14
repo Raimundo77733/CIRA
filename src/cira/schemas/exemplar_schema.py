@@ -46,7 +46,13 @@ class ExemplarSchema(BaseModel):
         examples=["Português"]
     )
 
+    avaliacoes: list = Field(
+        description="Avaliações do exemplar",
+        examples=[[]],
+        default_factory=list
+    )
+
     nota_avaliacao: float = Field(
         description="Nota média de avaliação do exemplar",
-        examples=[4.8]
+        examples=[0]
     )

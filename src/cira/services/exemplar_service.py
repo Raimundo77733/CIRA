@@ -14,8 +14,8 @@ class ExemplarService(Service):
         exemplar = Exemplar.from_dict(data)
 
         return {
-            "menssagem": "Exemplar cadastrado!",
-            "exemplar cadastrado": self.repository.salvar(              
+            "menssagem": "Exemplar cadastrado com sucesso!",
+            "exemplar_cadastrado": self.repository.salvar(              
                 titulo              = exemplar.titulo,           
                 subtitulo           = exemplar.subtitulo,
                 sinopse             = exemplar.sinopse,
