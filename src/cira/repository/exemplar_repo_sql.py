@@ -50,5 +50,6 @@ class ExemplarRepoSQL(Repository, RepoSQL):
         """)
 
         exemplares = self._cur.fetchall()
+        exemplares = [dict(exemplar) for exemplar in exemplares]
 
         return exemplares
