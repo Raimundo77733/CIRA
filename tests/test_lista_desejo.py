@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import pytest
 
 from cira import Exemplar, ListaDesejo
@@ -74,11 +76,11 @@ def test_setters_invalidos_usuario_id(lista_de_desejo: ListaDesejo, value):
 )
 def test_setters_validos_exemplares_desejados(
         lista_de_desejo:    ListaDesejo, 
-        exemplar_factory:   Exemplar,
+        exemplar_factory:   Callable[[int, str], Exemplar],
         quantidade:         int
     ):
         value = [
-            exemplar_factory(id=i, titulo=f"Exemplar número {i}") for i in range(quantidade)
+            exemplar_factory(i, f"Exemplar número {i}") for i in range(quantidade)
         ]
         
         lista_de_desejo.exemplares_desejados = value
@@ -105,16 +107,16 @@ def test_setters_invalidos_exemplares_desejados(lista_de_desejo: ListaDesejo, va
 
 def test_setter_rejeita_exemplar_fora_de_lista(
     lista_de_desejo:    ListaDesejo,
-    exemplar_factory:   Exemplar,
+    exemplar_factory:   Callable[[int, str], Exemplar],
 ):
-    exemplar = exemplar_factory(id=1, titulo="Exemplar número 1")
+    exemplar = exemplar_factory(1, "Exemplar número 1")
     
     with pytest.raises(TypeError):
         lista_de_desejo.exemplares_desejados = exemplar
 
 def test_setter_rejeita_lista_com_item_invalido(
     lista_de_desejo:    ListaDesejo,
-    exemplar_factory:   Exemplar,
+    exemplar_factory:   Callable[[int, str], Exemplar],
 ):
     with pytest.raises(TypeError):
-        lista_de_desejo.exemplares_desejados = [exemplar_factory(id=1, titulo="Exemplar número 1"), 1]
+        lista_de_desejo.exemplares_desejados = [exemplar_factory(1, "Exemplar número 1"), 1]

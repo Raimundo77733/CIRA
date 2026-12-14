@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+
 from cira.routes import exemplar_router
 
 app = FastAPI(

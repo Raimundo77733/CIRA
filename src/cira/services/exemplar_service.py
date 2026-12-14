@@ -1,7 +1,7 @@
+from cira.domain import Exemplar
+from cira.repository import Repository
 from cira.services import Service
-from cira.domain import AvaliacaoExemplar, Exemplar
 
-lista_exemplares = []
 
 class ExemplarService(Service):
     def __init__(

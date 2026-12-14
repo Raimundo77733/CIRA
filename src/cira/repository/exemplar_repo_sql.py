@@ -1,9 +1,9 @@
-import sqlite3
-from pathlib import Path
 
-from cira.domain import AvaliacaoExemplar, Exemplar
+from cira.domain import AvaliacaoExemplar
+
 from .repository import Repository
 from .repository_sql import RepoSQL
+
 
 class ExemplarRepoSQL(Repository, RepoSQL):
     def __init__(self):
@@ -21,7 +21,7 @@ class ExemplarRepoSQL(Repository, RepoSQL):
         ano_publicacao:   int,      
         local_publicacao: str,   
         idioma:           str,
-        avaliacoes:       list[AvaliacaoExemplar],          
+        avaliacoes:       tuple[AvaliacaoExemplar, ...],          
         nota_avaliacao:   float,      
     ) -> dict:
         self._cur.execute("""

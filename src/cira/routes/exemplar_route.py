@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
-from cira.services import ExemplarService
 from cira.repository import ExemplarRepoSQL
+from cira.services import ExemplarService
 
 exemplar_router = APIRouter()
 

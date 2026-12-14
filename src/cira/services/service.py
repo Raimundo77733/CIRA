@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 
 from cira.repository import Repository
 
+
 class Service(ABC):
     def __init__(
         self, 

@@ -1,10 +1,12 @@
+from collections.abc import Callable
+
 import pytest
 
 from cira import AvaliacaoExemplar, Exemplar, ListaDesejo
 
 
 @pytest.fixture
-def exemplar_factory() -> Exemplar:
+def exemplar_factory() -> Callable[[int, str], Exemplar]:
     def criar(id: int, titulo: str):    
         return Exemplar(
             id                 = id,

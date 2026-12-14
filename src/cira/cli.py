@@ -1,5 +1,6 @@
 import uvicorn
 
+
 def run():
     uvicorn.run(
         "cira.main:app",

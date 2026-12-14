@@ -1,6 +1,7 @@
 import sqlite3
 from pathlib import Path
 
+
 class RepoSQL:
     def __init__(self):
         self._caminho_db = Path("databases/sqlite3.db")

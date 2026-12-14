@@ -1,11 +1,13 @@
+from collections.abc import Callable
+
 import pytest
 
 from cira import Exemplar
 
 
 @pytest.fixture
-def exemplar(exemplar_factory: Exemplar) -> Exemplar:
-    return exemplar_factory(id=1, titulo="Teste de título")
+def exemplar(exemplar_factory: Callable[[int, str], Exemplar]) -> Exemplar:
+    return exemplar_factory(1, "Teste de título")
 
 def test_instanciar_exemplar(exemplar: Exemplar):
     assert exemplar.id                 == 1

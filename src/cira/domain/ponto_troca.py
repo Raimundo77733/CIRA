@@ -1,6 +1,10 @@
 #Falta importar classes administrador,endereco e troca para funcionar
 '''PontoTroca representa um ponto onde ocorrem as trocas com endereço e administrador resposável
 '''
+from .administrador import Administrador
+from .endereco import Endereco
+from .troca import Troca
+
 
 class PontoTroca:
     def __init__(

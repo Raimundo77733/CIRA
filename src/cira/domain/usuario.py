@@ -1,3 +1,9 @@
+from .avaliacao_usuario import AvaliacaoUsuario
+from .endereco import Endereco
+from .livro import Livro
+from .troca import Troca
+
+
 class Usuario:
     """Representa um participante do sistema CIRA.
 
@@ -6,15 +12,20 @@ class Usuario:
     calculada a partir das avaliações recebidas.
     """
 
-    def __init__(self, cpf: str, apelido: str, nome: str):
-        self._cpf = self._validar_cpf(cpf)
-        self.apelido = apelido  
-        self.nome = nome        
-        self._nota = 0.0
-        self._enderecos = []
-        self._livros = []
-        self._trocas = []
-        self._avaliacoes = []
+    def __init__(
+        self, 
+        cpf     : str, 
+        apelido : str, 
+        nome    : str
+    ):
+        self._cpf:          str = self._validar_cpf(cpf)
+        self.apelido:       str = apelido  
+        self.nome:          str = nome        
+        self._nota:         float = 0.0
+        self._enderecos:    list[Endereco] = []
+        self._livros:       list[Livro] = []
+        self._trocas:       list[Troca] = []
+        self._avaliacoes:   list[AvaliacaoUsuario] = []
 
     # ---------- Propriedades ----------
 

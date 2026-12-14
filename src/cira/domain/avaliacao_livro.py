@@ -14,7 +14,7 @@ class AvaliacaoLivro:
         self,
         id: int,
         livro_id: int,
-        nota_desgaste: int | float,
+        nota_desgaste: float,
         descricao: str,
     ):
         self.id = id
@@ -54,7 +54,7 @@ class AvaliacaoLivro:
         return self._nota_desgaste
 
     @nota_desgaste.setter
-    def nota_desgaste(self, valor: int | float) -> None:
+    def nota_desgaste(self, valor: float) -> None:
         if isinstance(valor, bool) or not isinstance(valor, (int, float)):
             raise TypeError("A nota de desgaste deve ser do tipo inteiro ou float.")
         if valor < 0 or valor > 10:

@@ -1,7 +1,7 @@
-from .service import Service
 from .exemplar_service import ExemplarService
+from .service import Service
 
 __all__ = [
-    "Service",
-    "ExemplarService"
+    "ExemplarService",
+    "Service"
 ]
