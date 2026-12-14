@@ -2,10 +2,14 @@ from fastapi import APIRouter, HTTPException
 
 from cira.services import ExemplarService
 from cira.repository import ExemplarRepoSQL
-from cira.schemas import ExemplarSchema, ExemplarListResponse, ExemplarCreationResponse, ExemplarCreationRequest
+from cira.schemas.exemplares import (
+    ExemplarSchema, 
+    ExemplarListResponse, 
+    ExemplarCreationResponse, 
+    ExemplarCreationRequest
+)
 
 exemplar_router = APIRouter()
-
 service = ExemplarService(ExemplarRepoSQL())
 
 @exemplar_router.post(
@@ -13,7 +17,7 @@ service = ExemplarService(ExemplarRepoSQL())
     response_model  = ExemplarCreationResponse,
     summary         = "Cadastra um novo exemplar",
     description     = "Cadastra um novo exemplar no banco de dados",
-    tags            = ["Exemplar"],
+    tags            = ["Avaliacao_Exemplar"],
     responses       = {
         200: {
             "description": "Exemplar cadastrado com sucesso."
@@ -33,6 +37,7 @@ async def novo_exemplar(exemplar: ExemplarCreationRequest):
             status_code = 400,
             detail      = f"Erro: {error}"
         )
+
 
 @exemplar_router.get(
     "/listar-exemplares",

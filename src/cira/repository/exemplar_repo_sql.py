@@ -1,5 +1,4 @@
 import sqlite3
-from pathlib import Path
 
 from cira.domain import AvaliacaoExemplar, Exemplar
 from .repository import Repository
