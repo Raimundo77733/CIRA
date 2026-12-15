@@ -34,6 +34,14 @@ class AveRepoSQL(Repository, RepoSQL):
     
         id_recem_inserido = self._cur.lastrowid
 
+        self._cur.execute("""
+        UPDATE exemplares
+        SET nota_avaliacao = (
+            SELECT AVG(nota)
+            from avaliacoes_exemplar
+        )
+        """)
+
         self._con.commit()
 
         return self.listar_por_id(id = id_recem_inserido)
