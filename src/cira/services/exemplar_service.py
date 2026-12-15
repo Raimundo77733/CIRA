@@ -14,8 +14,8 @@ class ExemplarService(Service):
         exemplar = Exemplar.from_dict(data)
 
         return {
-            "messagem": "Exemplar cadastrado!",
-            "exemplar cadastrado": self.repository.salvar(              
+            "menssagem": "Exemplar cadastrado com sucesso!",
+            "exemplar_cadastrado": self.repository.salvar(              
                 titulo              = exemplar.titulo,           
                 subtitulo           = exemplar.subtitulo,
                 sinopse             = exemplar.sinopse,
@@ -31,6 +31,9 @@ class ExemplarService(Service):
     
     def listar(self) -> dict:
         return {
-            "messagem": "Lista de exemplares obtida!",
+            "menssagem": "Lista de exemplares obtida!",
             "exemplares": self.repository.listar()
         }
+
+    def listar_por_id(self, id) -> dict:
+        pass

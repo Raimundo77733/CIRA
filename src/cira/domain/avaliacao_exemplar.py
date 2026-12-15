@@ -30,6 +30,21 @@ class AvaliacaoExemplar:
         self.nota:          float = nota
         self.descricao:     str = descricao
 
+    def to_dict(self) -> dict:
+        return {
+            self.id_avaliacao : {
+                "exemplar_id"   : self.exemplar_id,
+                "nota"          : self.nota,
+                "descricao"     : self.descricao
+            },
+        }
+    
+    @classmethod
+    def from_dict(cls, data: dict) -> AvaliacaoExemplar:
+        return cls(
+            **data
+        )
+
     @property
     def id_avaliacao(self) -> int:
         return self._id_avaliacao

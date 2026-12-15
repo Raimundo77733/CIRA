@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from cira.routes import exemplar_router
+from cira.routes import exemplar_router, ave_router
 
 app = FastAPI(
     title="API do CIRA",
@@ -8,3 +8,4 @@ app = FastAPI(
 )
 
 app.include_router(exemplar_router, prefix="/exemplar", tags=["Exemplar"])
+app.include_router(ave_router, prefix="/ave", tags=["AVE"])

@@ -250,12 +250,13 @@ class Exemplar:
 
     @avaliacoes.setter
     def avaliacoes(self, valor):
-        if not isinstance(valor, list):
+        if valor == None:
+            valor = []
+        elif not isinstance(valor, list):
             raise TypeError("As avaliações devem estar dentro de uma lista.")
-        
-        for avaliacao in valor:
-            if not isinstance(avaliacao, AvaliacaoExemplar):
-                raise TypeError("Todas as avaliações devem ser do tipo AvaliacaoExemplar.")
+            for avaliacao in valor:
+                if not isinstance(avaliacao, AvaliacaoExemplar):
+                    raise TypeError("Todas as avaliações devem ser do tipo AvaliacaoExemplar.")
 
         self._avaliacoes = valor.copy()
 
