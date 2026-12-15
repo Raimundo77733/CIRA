@@ -61,7 +61,7 @@ class ExemplarRepoSQL(Repository, RepoSQL):
                 ave.nota,
                 ave.descricao
             FROM exemplares exe
-            INNER JOIN avaliacoes_exemplar ave
+            LEFT JOIN avaliacoes_exemplar ave
                 ON exe.id = ave.exemplar_id
         """)
 
@@ -86,11 +86,12 @@ class ExemplarRepoSQL(Repository, RepoSQL):
                     "nota_avaliacao": linha["nota_avaliacao"]
                 }
 
-            resultado_formatado[exemplar_id]["avaliacoes"].append({
-                "id_avaliacao": linha["id_avaliacao"],
-                "exemplar_id": linha["exemplar_id"],
-                "nota": linha["nota"],
-                "descricao": linha["descricao"]
-            })
+            if linha["id_avaliacao"] is not None:
+                resultado_formatado[exemplar_id]["avaliacoes"].append({
+                    "id_avaliacao": linha["id_avaliacao"],
+                    "exemplar_id": linha["exemplar_id"],
+                    "nota": linha["nota"],
+                    "descricao": linha["descricao"]
+                })
 
         return list(resultado_formatado.values())
