@@ -34,3 +34,6 @@ class ExemplarService(Service):
             "menssagem": "Lista de exemplares obtida!",
             "exemplares": self.repository.listar()
         }
+
+    def listar_por_id(self, id) -> dict:
+        pass

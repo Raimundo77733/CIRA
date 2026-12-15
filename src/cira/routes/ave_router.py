@@ -12,11 +12,11 @@ ave_router = APIRouter()
 service = AveService(AveRepoSQL())
 
 @ave_router.post(
-    "/nova-avaliacao",
+    "/nova-ave",
     response_model  = AveCreationResponse,
     summary         = "Cadastra uma nova avaliação de exemplar",
     description     = "Cadastra uma nova avaliação de exemplar no banco de dados",
-    tags            = ["Exemplar"],
+    tags            = ["AVE"],
     responses       = {
         200: {
             "description": "Avaliação cadastrado com sucesso."
@@ -27,9 +27,9 @@ service = AveService(AveRepoSQL())
     },
     
 )
-async def nova_avaliacao(avaliacao: AveCreationRequest):
+async def nova_avaliacao(ave: AveCreationRequest):
     try:
-        print("a")
+        return service.salvar(ave.model_dump())
         
     except Exception as error:
         raise HTTPException(

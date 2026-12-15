@@ -17,7 +17,7 @@ service = ExemplarService(ExemplarRepoSQL())
     response_model  = ExemplarCreationResponse,
     summary         = "Cadastra um novo exemplar",
     description     = "Cadastra um novo exemplar no banco de dados",
-    tags            = ["Avaliacao_Exemplar"],
+    tags            = ["Exemplar"],
     responses       = {
         200: {
             "description": "Exemplar cadastrado com sucesso."

@@ -8,4 +8,4 @@ app = FastAPI(
 )
 
 app.include_router(exemplar_router, prefix="/exemplar", tags=["Exemplar"])
-app.include_router(ave_router, prefix="/ave", tags=["Avaliacao_Exemplar"])
+app.include_router(ave_router, prefix="/ave", tags=["AVE"])
