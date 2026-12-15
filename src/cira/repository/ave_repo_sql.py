@@ -5,6 +5,7 @@ from .repository import Repository
 from .repository_sql import RepoSQL
 
 # OBS: remover a checagem de id de exemplar daqui e pegar de alguma forma pelo service de exemplar
+# Adicionar o cálculo de nota
 
 class AveRepoSQL(Repository, RepoSQL):
     def __init__(self):

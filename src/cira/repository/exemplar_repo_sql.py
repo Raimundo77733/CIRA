@@ -45,11 +45,52 @@ class ExemplarRepoSQL(Repository, RepoSQL):
     
     def listar(self) -> list[dict]:
         self._cur.execute("""
-        SELECT * FROM exemplares
+            SELECT
+                exe.id AS id,
+                exe.titulo,
+                exe.subtitulo,
+                exe.sinopse,
+                exe.autor,
+                exe.edicao,
+                exe.ano_publicacao,
+                exe.local_publicacao,
+                exe.idioma,
+                exe.nota_avaliacao,
+                ave.id_avaliacao AS id_avaliacao,
+                ave.exemplar_id,
+                ave.nota,
+                ave.descricao
+            FROM exemplares exe
+            INNER JOIN avaliacoes_exemplar ave
+                ON exe.id = ave.exemplar_id
         """)
 
         exemplares = self._cur.fetchall()
-        exemplares = [dict(exemplar) for exemplar in exemplares]
-        print(exemplares)
+        resultado_formatado = {}
 
-        return exemplares
+        for linha in exemplares:
+            exemplar_id = linha["id"]
+
+            if exemplar_id not in resultado_formatado:
+                resultado_formatado[exemplar_id] = {
+                    "id": linha["id"],
+                    "titulo": linha["titulo"],
+                    "subtitulo": linha["subtitulo"],
+                    "sinopse": linha["sinopse"],
+                    "autor": linha["autor"],
+                    "edicao": linha["edicao"],
+                    "ano_publicacao": linha["ano_publicacao"],
+                    "local_publicacao": linha["local_publicacao"],
+                    "idioma": linha["idioma"],
+                    "avaliacoes": [],
+                    "nota_avaliacao": linha["nota_avaliacao"]
+                }
+
+            resultado_formatado[exemplar_id]["avaliacoes"].append({
+                "id_avaliacao": linha["id_avaliacao"],
+                "exemplar_id": linha["exemplar_id"],
+                "nota": linha["nota"],
+                "descricao": linha["descricao"]
+            })
+
+        return list(resultado_formatado.values())
